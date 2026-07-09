@@ -2,347 +2,390 @@ import TableOfContents from '../components/TableOfContents'
 
 function Oop() {
   const sections = [
-    { id: 'poo', label: '¿Qué es la POO?' },
+    { id: 'poo', label: 'POO en Java' },
     { id: 'pilares', label: 'Los 4 Pilares' },
-    { id: 'resumen', label: 'Resumen Rápido' },
+    { id: 'resumen', label: 'Resumen Técnico' },
     { id: 'entrevista', label: 'Preguntas y Respuestas' },
   ]
 
   return (
     <div className="flex gap-8 items-start">
       <article className="flex-1 min-w-0 max-w-3xl space-y-8">
-      <header>
-        <h1 className="text-4xl font-semibold text-heading mb-4">
-          Programación Orientada a Objetos (POO)
-        </h1>
-        <p className="text-body leading-relaxed">
-          ¡Bienvenido/a a tu guía de estudio de POO! Este cuaderno está diseñado especialmente para personas
-          que se están iniciando en el desarrollo de software. Aquí aprenderás los conceptos fundamentales
-          de forma sencilla, con analogías del mundo real, ejemplos prácticos de código y preparación para
-          tus futuras entrevistas técnicas.
-        </p>
-      </header>
+        <header>
+          <h1 className="text-4xl font-semibold text-heading mb-4">
+            Programación Orientada a Objetos en Java
+          </h1>
+          <p className="text-body leading-relaxed">
+            Este cuaderno resume la Programación Orientada a Objetos desde una perspectiva técnica de Java, con foco
+            en conceptos que aparecen frecuentemente en entrevistas: diseño de clases, encapsulamiento, contratos,
+            herencia, polimorfismo, uso de interfaces, sobrecarga, sobreescritura y buenas prácticas de modelado.
+          </p>
+        </header>
 
-      <section id="poo">
-        <h2 className="text-2xl font-semibold text-heading mb-3">🌟 ¿Qué es la Programación Orientada a Objetos?</h2>
-        <p className="text-body leading-relaxed mb-4">
-          Antes de entrar en los pilares, imagina que la programación tradicional (estructurada) es como seguir
-          una receta de cocina paso a paso. En cambio, la POO es como construir con bloques de Lego.
-        </p>
-        <p className="text-body leading-relaxed mb-4">
-          En lugar de escribir una larga lista de instrucciones consecutivas, dividimos nuestro programa en
-          piezas independientes llamadas <strong>Objetos</strong>. Cada objeto representa un elemento de la
-          vida real (un carro, un usuario, un botón de una página web) que tiene sus propias características
-          (<strong>Atributos</strong>) y sus propias acciones (<strong>Métodos</strong>).
-        </p>
-        <ul className="list-disc pl-6 space-y-2 text-body">
-          <li>
-            <strong>Clase:</strong> Es el molde, plano o plantilla (ej. el plano para construir un automóvil).
-          </li>
-          <li>
-            <strong>Objeto:</strong> Es el elemento real construido a partir de la clase (ej. un automóvil rojo
-            marca Toyota estacionado afuera).
-          </li>
-        </ul>
-      </section>
+        <section id="poo">
+          <h2 className="text-2xl font-semibold text-heading mb-3">POO en Java</h2>
+          <p className="text-body leading-relaxed mb-4">
+            En Java, la POO organiza el código alrededor de <strong>tipos</strong> que combinan estado y comportamiento.
+            Una clase define la estructura de un objeto, sus invariantes, sus operaciones públicas y los detalles
+            internos que deben permanecer ocultos.
+          </p>
+          <p className="text-body leading-relaxed mb-4">
+            A nivel de entrevista, es importante explicar que una clase no es solo un contenedor de datos: también
+            debe representar una responsabilidad clara dentro del dominio y proteger su estado para evitar objetos
+            inconsistentes.
+          </p>
+          <ul className="list-disc pl-6 space-y-2 text-body">
+            <li>
+              <strong>Clase:</strong> Definición de un tipo Java. Declara campos, constructores, métodos, modificadores
+              de acceso, invariantes y relaciones con otros tipos.
+            </li>
+            <li>
+              <strong>Objeto:</strong> Instancia concreta creada en memoria, normalmente en el Heap, con su propio
+              estado y acceso a los métodos definidos por su clase.
+            </li>
+            <li>
+              <strong>Referencia:</strong> Variable que apunta a un objeto. En Java, las variables de tipo objeto no
+              almacenan el objeto completo, sino una referencia hacia él.
+            </li>
+          </ul>
+        </section>
 
-      <section id="pilares">
-        <h2 className="text-2xl font-semibold text-heading mb-3">🏛️ Los 4 Pilares de la POO</h2>
-        <p className="text-body leading-relaxed mb-4">
-          Para dominar la POO, debes comprender cuatro conceptos fundamentales. Se les conoce como "Los 4 Pilares":
-        </p>
-        <pre className="bg-surface border border-border rounded-lg p-4 overflow-x-auto text-sm text-body font-mono mb-4">
+        <section id="pilares">
+          <h2 className="text-2xl font-semibold text-heading mb-3">Los 4 Pilares de la POO</h2>
+          <p className="text-body leading-relaxed mb-4">
+            Los pilares de la POO no son conceptos aislados: trabajan juntos para crear código mantenible, extensible y
+            seguro. En Java se implementan principalmente con clases, interfaces, clases abstractas, modificadores de
+            acceso, constructores y despacho dinámico de métodos.
+          </p>
+          <pre className="bg-surface border border-border rounded-lg p-4 overflow-x-auto text-sm text-body font-mono mb-4">
 {`                  ┌─────────────────────────────────────────┐
                   │          PILARES DE LA POO              │
                   └────┬──────────┬──────────┬──────────┬───┘
                        │          │          │          │
                        ▼          ▼          ▼          ▼
                   Abstracción Encapsulamiento Herencia Polimorfismo`}
-        </pre>
+          </pre>
 
-        <div className="space-y-6">
-          <div>
-            <h3 className="text-xl font-semibold text-heading mb-2">1. Abstracción 🧩</h3>
-            <p className="text-body italic mb-2">"Muestra solo lo esencial y oculta los detalles complejos."</p>
-            <p className="text-body leading-relaxed mb-4">
-              <strong>La analogía:</strong> Cuando manejas un automóvil, solo necesitas interactuar con el
-              volante, los pedales y la palanca de cambios. No necesitas entender cómo funciona la combustión
-              interna del motor o la inyección de gasolina para poder conducir.
-            </p>
-            <p className="text-body leading-relaxed mb-4">
-              <strong>En código:</strong> Creamos clases que exponen solo las funciones importantes,
-              ocultando la lógica interna complicada.
-            </p>
-            <p className="text-sm font-semibold text-heading mb-2"># Ejemplo de Abstracción en Python</p>
-            <pre className="bg-code-bg rounded-lg p-4 overflow-x-auto text-sm text-heading font-mono">
-{`class Lavadora:
-    def __init__(self, marca):
-        self.marca = marca
+          <div className="space-y-6">
+            <div>
+              <h3 className="text-xl font-semibold text-heading mb-2">1. Abstracción</h3>
+              <p className="text-body italic mb-2">
+                Define un contrato estable y oculta los detalles de implementación.
+              </p>
+              <p className="text-body leading-relaxed mb-4">
+                En Java, la abstracción se expresa con <code>interfaces</code>, clases abstractas y APIs públicas bien
+                diseñadas. El consumidor depende de un contrato, no de una implementación concreta. Esto reduce el
+                acoplamiento y permite cambiar la implementación sin afectar a quienes usan el tipo.
+              </p>
+              <p className="text-body leading-relaxed mb-4">
+                En una entrevista, menciona que una interfaz define <strong>qué operaciones existen</strong>, mientras
+                que una clase concreta decide <strong>cómo se ejecutan</strong>. Este principio es clave para aplicar
+                inversión de dependencias y facilitar testing con mocks o stubs.
+              </p>
+              <p className="text-sm font-semibold text-heading mb-2">Ejemplo de Abstracción en Java</p>
+              <pre className="bg-code-bg rounded-lg p-4 overflow-x-auto text-sm text-heading font-mono">
+{`interface NotificationSender {
+    void send(String recipient, String message);
+}
 
-    # El usuario solo llama a este método simple
-    def lavar_ropa(self, tipo_prenda):
-        print(f"Iniciando ciclo de lavado para: {tipo_prenda}")
-        self._llenar_tanque_agua()
-        self._calentar_agua()
-        self._centrifugar()
-        print("¡Lavado terminado! Puedes retirar tu ropa.")
+class EmailNotificationSender implements NotificationSender {
+    @Override
+    public void send(String recipient, String message) {
+        System.out.println("Sending email to " + recipient + ": " + message);
+    }
+}
 
-    # Estos métodos son internos, al usuario no le importan los detalles
-    def _llenar_tanque_agua(self):
-        print("Llenando tanque con agua fría...")
+class SmsNotificationSender implements NotificationSender {
+    @Override
+    public void send(String recipient, String message) {
+        System.out.println("Sending SMS to " + recipient + ": " + message);
+    }
+}
 
-    def _calentar_agua(self):
-        print("Calentando agua a 30 grados...")
+class NotificationService {
+    private final NotificationSender sender;
 
-    def _centrifugar(self):
-        print("Centrifugando a alta velocidad...")
+    NotificationService(NotificationSender sender) {
+        this.sender = sender;
+    }
 
-# Uso de la clase:
-mi_lavadora = Lavadora("Samsung")
-# El programador novato solo necesita saber usar 'lavar_ropa'
-mi_lavadora.lavar_ropa("Ropa deportiva")`}
-            </pre>
+    void notifyUser(String recipient, String message) {
+        sender.send(recipient, message);
+    }
+}`}
+              </pre>
+            </div>
+
+            <div>
+              <h3 className="text-xl font-semibold text-heading mb-2">2. Encapsulamiento</h3>
+              <p className="text-body italic mb-2">
+                Protege el estado interno y garantiza que los cambios pasen por reglas controladas.
+              </p>
+              <p className="text-body leading-relaxed mb-4">
+                En Java, el encapsulamiento se consigue usando campos <code>private</code>, métodos públicos controlados,
+                constructores válidos y objetos inmutables cuando conviene. No se trata solo de crear getters y setters:
+                se trata de proteger invariantes del dominio.
+              </p>
+              <p className="text-body leading-relaxed mb-4">
+                En entrevistas, una respuesta fuerte explica que exponer campos públicos rompe el control del objeto,
+                dificulta validar cambios y acopla a otros componentes con detalles internos de implementación.
+              </p>
+              <p className="text-sm font-semibold text-heading mb-2">Ejemplo de Encapsulamiento en Java</p>
+              <pre className="bg-code-bg rounded-lg p-4 overflow-x-auto text-sm text-heading font-mono">
+{`import java.math.BigDecimal;
+
+class BankAccount {
+    private final String owner;
+    private BigDecimal balance;
+
+    BankAccount(String owner, BigDecimal initialBalance) {
+        if (owner == null || owner.isBlank()) {
+            throw new IllegalArgumentException("Owner is required");
+        }
+        if (initialBalance.compareTo(BigDecimal.ZERO) < 0) {
+            throw new IllegalArgumentException("Initial balance cannot be negative");
+        }
+        this.owner = owner;
+        this.balance = initialBalance;
+    }
+
+    public BigDecimal getBalance() {
+        return balance;
+    }
+
+    public void deposit(BigDecimal amount) {
+        if (amount.compareTo(BigDecimal.ZERO) <= 0) {
+            throw new IllegalArgumentException("Deposit must be positive");
+        }
+        balance = balance.add(amount);
+    }
+
+    public void withdraw(BigDecimal amount) {
+        if (amount.compareTo(BigDecimal.ZERO) <= 0 || amount.compareTo(balance) > 0) {
+            throw new IllegalArgumentException("Invalid withdrawal amount");
+        }
+        balance = balance.subtract(amount);
+    }
+}`}
+              </pre>
+            </div>
+
+            <div>
+              <h3 className="text-xl font-semibold text-heading mb-2">3. Herencia</h3>
+              <p className="text-body italic mb-2">
+                Modela una relación is-a y permite especializar comportamiento de una superclase.
+              </p>
+              <p className="text-body leading-relaxed mb-4">
+                En Java, una clase puede extender solo una clase concreta o abstracta mediante <code>extends</code>, pero
+                puede implementar múltiples interfaces mediante <code>implements</code>. La herencia permite reutilizar
+                comportamiento, aunque debe usarse con cuidado para evitar jerarquías rígidas y acoplamiento fuerte.
+              </p>
+              <p className="text-body leading-relaxed mb-4">
+                En entrevistas, conviene mencionar la regla práctica: prefiere composición sobre herencia cuando la
+                relación no sea claramente <code>is-a</code> o cuando solo quieras reutilizar código.
+              </p>
+              <p className="text-sm font-semibold text-heading mb-2">Ejemplo de Herencia en Java</p>
+              <pre className="bg-code-bg rounded-lg p-4 overflow-x-auto text-sm text-heading font-mono">
+{`abstract class Employee {
+    private final String name;
+
+    protected Employee(String name) {
+        this.name = name;
+    }
+
+    public String getName() {
+        return name;
+    }
+
+    public abstract double calculateMonthlyPay();
+}
+
+class FullTimeEmployee extends Employee {
+    private final double monthlySalary;
+
+    FullTimeEmployee(String name, double monthlySalary) {
+        super(name);
+        this.monthlySalary = monthlySalary;
+    }
+
+    @Override
+    public double calculateMonthlyPay() {
+        return monthlySalary;
+    }
+}
+
+class Contractor extends Employee {
+    private final double hourlyRate;
+    private final int hoursWorked;
+
+    Contractor(String name, double hourlyRate, int hoursWorked) {
+        super(name);
+        this.hourlyRate = hourlyRate;
+        this.hoursWorked = hoursWorked;
+    }
+
+    @Override
+    public double calculateMonthlyPay() {
+        return hourlyRate * hoursWorked;
+    }
+}`}
+              </pre>
+            </div>
+
+            <div>
+              <h3 className="text-xl font-semibold text-heading mb-2">4. Polimorfismo</h3>
+              <p className="text-body italic mb-2">
+                Permite invocar el mismo contrato y ejecutar implementaciones distintas en tiempo de ejecución.
+              </p>
+              <p className="text-body leading-relaxed mb-4">
+                En Java, el polimorfismo aparece cuando una referencia de una superclase o interfaz apunta a objetos de
+                diferentes implementaciones. El método ejecutado se decide mediante despacho dinámico si el método está
+                sobreescrito.
+              </p>
+              <p className="text-body leading-relaxed mb-4">
+                Para entrevista, distingue <strong>overriding</strong> de <strong>overloading</strong>: overriding cambia
+                la implementación de un método heredado en una subclase; overloading define varios métodos con el mismo
+                nombre pero distinta firma dentro de la misma clase o jerarquía.
+              </p>
+              <p className="text-sm font-semibold text-heading mb-2">Ejemplo de Polimorfismo en Java</p>
+              <pre className="bg-code-bg rounded-lg p-4 overflow-x-auto text-sm text-heading font-mono">
+{`interface PaymentProcessor {
+    void process(double amount);
+}
+
+class CreditCardPaymentProcessor implements PaymentProcessor {
+    @Override
+    public void process(double amount) {
+        System.out.println("Processing credit card payment: " + amount);
+    }
+}
+
+class PaypalPaymentProcessor implements PaymentProcessor {
+    @Override
+    public void process(double amount) {
+        System.out.println("Processing PayPal payment: " + amount);
+    }
+}
+
+class CheckoutService {
+    void checkout(PaymentProcessor processor, double amount) {
+        processor.process(amount);
+    }
+}`}
+              </pre>
+            </div>
           </div>
+        </section>
 
-          <div>
-            <h3 className="text-xl font-semibold text-heading mb-2">2. Encapsulamiento 🔒</h3>
-            <p className="text-body italic mb-2">"Protege los datos de tu objeto para que nadie los modifique por error."</p>
-            <p className="text-body leading-relaxed mb-4">
-              <strong>La analogía:</strong> Tu cuenta bancaria tiene un saldo. No puedes ir directamente a la
-              base de datos del banco y cambiar el número a tu antojo. Tienes que usar los canales oficiales:
-              depositar dinero en ventanilla o hacer una transferencia. El banco "protege" tu saldo y decide
-              cómo se modifica.
-            </p>
-            <p className="text-body leading-relaxed mb-4">
-              <strong>En código:</strong> Ocultamos los atributos (haciéndolos "privados") y permitimos su
-              acceso o modificación únicamente a través de métodos especiales llamados getters (obtener) y
-              setters (modificar).
-            </p>
-            <p className="text-sm font-semibold text-heading mb-2"># Ejemplo de Encapsulamiento en Python</p>
-            <pre className="bg-code-bg rounded-lg p-4 overflow-x-auto text-sm text-heading font-mono">
-{`class CuentaBancaria:
-    def __init__(self, titular, saldo_inicial):
-        self.titular = titular
-        # El doble guión bajo '__' hace que el atributo sea PRIVADO
-        self.__saldo = saldo_inicial
-
-    # METODO GETTER: Permite ver el saldo de forma segura
-    def obtener_saldo(self):
-        return self.__saldo
-
-    # METODO SETTER: Permite modificar el saldo bajo ciertas reglas
-    def depositar(self, cantidad):
-        if cantidad > 0:
-            self.__saldo += cantidad
-            print(f"Depósito exitoso. Nuevo saldo: \${self.__saldo}")
-        else:
-            print("Error: No puedes depositar cantidades negativas.")
-
-# Uso de la clase:
-cuenta = CuentaBancaria("Sofía", 500)
-
-# Intentar modificar el saldo directamente dará un error o no tendrá efecto:
-# cuenta.__saldo = 1000000  <- ¡Esto no funciona gracias al encapsulamiento!
-
-# La única forma correcta de interactuar es mediante los métodos autorizados:
-print(f"Saldo actual de {cuenta.titular}: \${cuenta.obtener_saldo()}")
-cuenta.depositar(150)`}
-            </pre>
+        <section id="resumen">
+          <h2 className="text-2xl font-semibold text-heading mb-3">Resumen Técnico para Entrevista</h2>
+          <div className="overflow-x-auto">
+            <table className="w-full text-left border border-border rounded-lg overflow-hidden">
+              <thead className="bg-surface">
+                <tr>
+                  <th className="px-4 py-3 font-semibold text-heading">Pilar</th>
+                  <th className="px-4 py-3 font-semibold text-heading">Definición técnica</th>
+                  <th className="px-4 py-3 font-semibold text-heading">Java</th>
+                </tr>
+              </thead>
+              <tbody className="divide-y divide-border">
+                <tr>
+                  <td className="px-4 py-3 text-body font-medium">Abstracción</td>
+                  <td className="px-4 py-3 text-body">Exponer un contrato y ocultar implementación concreta.</td>
+                  <td className="px-4 py-3 text-body"><code>interface</code>, <code>abstract class</code></td>
+                </tr>
+                <tr>
+                  <td className="px-4 py-3 text-body font-medium">Encapsulamiento</td>
+                  <td className="px-4 py-3 text-body">Restringir acceso directo al estado y proteger invariantes.</td>
+                  <td className="px-4 py-3 text-body"><code>private</code>, constructores, métodos públicos controlados</td>
+                </tr>
+                <tr>
+                  <td className="px-4 py-3 text-body font-medium">Herencia</td>
+                  <td className="px-4 py-3 text-body">Especializar comportamiento a partir de una superclase.</td>
+                  <td className="px-4 py-3 text-body"><code>extends</code>, <code>super</code>, clases abstractas</td>
+                </tr>
+                <tr>
+                  <td className="px-4 py-3 text-body font-medium">Polimorfismo</td>
+                  <td className="px-4 py-3 text-body">Ejecutar implementaciones distintas desde una referencia común.</td>
+                  <td className="px-4 py-3 text-body"><code>@Override</code>, interfaces, despacho dinámico</td>
+                </tr>
+              </tbody>
+            </table>
           </div>
+        </section>
 
-          <div>
-            <h3 className="text-xl font-semibold text-heading mb-2">3. Herencia 👪</h3>
-            <p className="text-body italic mb-2">"No repitas código. Reutiliza las características de una clase padre."</p>
-            <p className="text-body leading-relaxed mb-4">
-              <strong>La analogía:</strong> Un teléfono inteligente hereda las funciones de un teléfono antiguo
-              (hacer llamadas, enviar mensajes), pero añade nuevas funciones modernas (cámara de fotos,
-              conexión a internet, aplicaciones).
-            </p>
-            <p className="text-body leading-relaxed mb-4">
-              <strong>En código:</strong> Creamos una clase general (Clase Padre) y luego creamos clases más
-              específicas (Clases Hijas) que heredan sus atributos y métodos automáticamente.
-            </p>
-            <p className="text-sm font-semibold text-heading mb-2"># Ejemplo de Herencia en Python</p>
-            <pre className="bg-code-bg rounded-lg p-4 overflow-x-auto text-sm text-heading font-mono">
-{`# Clase Padre (Superclase)
-class Dispositivo:
-    def __init__(self, marca, modelo):
-        self.marca = marca
-        self.modelo = modelo
-
-    def encender(self):
-        print(f"El dispositivo {self.marca} {self.modelo} se está encendiendo...")
-
-# Clase Hija (Subclase) que hereda de Dispositivo
-class TelefonoInteligente(Dispositivo):
-    def __init__(self, marca, modelo, megapixeles_camara):
-        # Llamamos al constructor del padre para reutilizar su lógica
-        super().__init__(marca, modelo)
-        self.megapixeles_camara = megapixeles_camara
-
-    def tomar_foto(self):
-        print(f"Tomando foto de alta calidad con {self.megapixeles_camara} MPx.")
-
-# Uso de la clase:
-mi_celular = TelefonoInteligente("Xiaomi", "Redmi Note", 108)
-
-# El celular puede usar el método 'encender' que heredó de su padre
-mi_celular.encender()
-# Y también puede usar su propio método exclusivo
-mi_celular.tomar_foto()`}
-            </pre>
+        <section id="entrevista">
+          <h2 className="text-2xl font-semibold text-heading mb-3">
+            Preparación para Entrevistas: Preguntas y Respuestas Frecuentes
+          </h2>
+          <p className="text-body leading-relaxed mb-4">
+            Estas respuestas están orientadas a entrevistas Java Junior y Semi Senior, usando terminología técnica y
+            ejemplos propios del lenguaje.
+          </p>
+          <div className="space-y-6">
+            <div>
+              <h3 className="text-lg font-semibold text-heading mb-1">
+                Q1: ¿Cuál es la diferencia entre una clase y un objeto en Java?
+              </h3>
+              <p className="text-body leading-relaxed">
+                <strong>Respuesta sugerida:</strong> Una clase es la definición de un tipo: declara campos, métodos,
+                constructores y reglas de acceso. Un objeto es una instancia de esa clase creada en memoria. Una variable
+                de tipo objeto almacena una referencia hacia esa instancia, no el objeto completo.
+              </p>
+            </div>
+            <div>
+              <h3 className="text-lg font-semibold text-heading mb-1">
+                Q2: ¿Qué es un constructor y para qué sirve?
+              </h3>
+              <p className="text-body leading-relaxed">
+                <strong>Respuesta sugerida:</strong> Un constructor inicializa una nueva instancia y deja el objeto en un
+                estado válido. En Java tiene el mismo nombre que la clase, no declara tipo de retorno y puede estar
+                sobrecargado. También puede invocar otro constructor con <code>this()</code> o el constructor de la
+                superclase con <code>super()</code>.
+              </p>
+            </div>
+            <div>
+              <h3 className="text-lg font-semibold text-heading mb-1">
+                Q3: ¿Por qué es importante el encapsulamiento?
+              </h3>
+              <p className="text-body leading-relaxed">
+                <strong>Respuesta sugerida:</strong> Es importante porque protege invariantes del objeto, evita cambios
+                inválidos desde el exterior y permite modificar la implementación interna sin romper el contrato público.
+                En Java se consigue con campos privados, validaciones en constructores o métodos y APIs públicas claras.
+              </p>
+            </div>
+            <div>
+              <h3 className="text-lg font-semibold text-heading mb-1">
+                Q4: ¿Qué significa <code>super</code> y cuándo se utiliza?
+              </h3>
+              <p className="text-body leading-relaxed">
+                <strong>Respuesta sugerida:</strong> <code>super</code> referencia a la superclase. Se usa para invocar
+                su constructor, acceder a métodos heredados o reutilizar una implementación base desde una subclase. En
+                constructores, si se usa <code>super(...)</code>, debe ser la primera instrucción.
+              </p>
+            </div>
+            <div>
+              <h3 className="text-lg font-semibold text-heading mb-1">
+                Q5: ¿Qué es method overriding?
+              </h3>
+              <p className="text-body leading-relaxed">
+                <strong>Respuesta sugerida:</strong> Es la redefinición de un método heredado en una subclase con la
+                misma firma. Permite polimorfismo en tiempo de ejecución. En Java conviene usar <code>@Override</code>
+                para que el compilador valide que realmente se está sobreescribiendo un método existente.
+              </p>
+            </div>
+            <div>
+              <h3 className="text-lg font-semibold text-heading mb-1">
+                Q6: ¿Cuál es la diferencia entre overloading y overriding?
+              </h3>
+              <p className="text-body leading-relaxed">
+                <strong>Respuesta sugerida:</strong> Overloading ocurre cuando varios métodos tienen el mismo nombre pero
+                distinta lista de parámetros; se resuelve en compilación. Overriding ocurre cuando una subclase redefine
+                un método heredado con la misma firma; se resuelve en ejecución mediante despacho dinámico.
+              </p>
+            </div>
           </div>
-
-          <div>
-            <h3 className="text-xl font-semibold text-heading mb-2">4. Polimorfismo 🎭</h3>
-            <p className="text-body italic mb-2">
-              "Un mismo mensaje o método puede comportarse de diferentes formas según quién lo reciba."
-            </p>
-            <p className="text-body leading-relaxed mb-4">
-              <strong>La analogía:</strong> Imagina que eres un director de orquesta y dices "¡Toquen música!".
-              El violinista empezará a tocar el violín, el pianista tocará el piano y el baterista tocará los
-              tambores. Todos recibieron la misma orden ("tocar"), pero cada uno la ejecuta a su manera según
-              su instrumento.
-            </p>
-            <p className="text-body leading-relaxed mb-4">
-              <strong>En código:</strong> Permite que diferentes clases tengan un método con el mismo nombre,
-              pero con una implementación diferente para cada una.
-            </p>
-            <p className="text-sm font-semibold text-heading mb-2"># Ejemplo de Polimorfismo en Python</p>
-            <pre className="bg-code-bg rounded-lg p-4 overflow-x-auto text-sm text-heading font-mono">
-{`class Perro:
-    def hacer_sonido(self):
-        return "¡Guau, guau!"
-
-class Gato:
-    def hacer_sonido(self):
-        return "¡Miau, miau!"
-
-class Pato:
-    def hacer_sonido(self):
-        return "¡Cuac, cuac!"
-
-# Función que recibe cualquier animal y le pide que haga su sonido
-def activar_animal(animal):
-    # No importa qué animal sea, todos tienen el método 'hacer_sonido'
-    print(animal.hacer_sonido())
-
-# Uso del polimorfismo:
-perrito = Perro()
-gatito = Gato()
-patito = Pato()
-
-activar_animal(perrito)  # Imprime: ¡Guau, guau!
-activar_animal(gatito)   # Imprime: ¡Miau, miau!
-activar_animal(patito)   # Imprime: ¡Cuac, cuac!`}
-            </pre>
-          </div>
-        </div>
-      </section>
-
-      <section id="resumen">
-        <h2 className="text-2xl font-semibold text-heading mb-3">📝 Resumen Rápido para Recordar</h2>
-        <div className="overflow-x-auto">
-          <table className="w-full text-left border border-border rounded-lg overflow-hidden">
-            <thead className="bg-surface">
-              <tr>
-                <th className="px-4 py-3 font-semibold text-heading">Pilar</th>
-                <th className="px-4 py-3 font-semibold text-heading">¿Qué significa en palabras simples?</th>
-                <th className="px-4 py-3 font-semibold text-heading">Palabra Clave</th>
-              </tr>
-            </thead>
-            <tbody className="divide-y divide-border">
-              <tr>
-                <td className="px-4 py-3 text-body font-medium">Abstracción</td>
-                <td className="px-4 py-3 text-body">Ocultar la complejidad detrás de un botón simple.</td>
-                <td className="px-4 py-3 text-body">Interfaz simple</td>
-              </tr>
-              <tr>
-                <td className="px-4 py-3 text-body font-medium">Encapsulamiento</td>
-                <td className="px-4 py-3 text-body">Proteger tus datos de manos externas usando candados.</td>
-                <td className="px-4 py-3 text-body">Privacidad (__ o get/set)</td>
-              </tr>
-              <tr>
-                <td className="px-4 py-3 text-body font-medium">Herencia</td>
-                <td className="px-4 py-3 text-body">Pasar características de padres a hijos para no duplicar trabajo.</td>
-                <td className="px-4 py-3 text-body">Reutilización (super())</td>
-              </tr>
-              <tr>
-                <td className="px-4 py-3 text-body font-medium">Polimorfismo</td>
-                <td className="px-4 py-3 text-body">Ejecutar una misma orden de formas diferentes según el objeto.</td>
-                <td className="px-4 py-3 text-body">Muchas formas (Mismo método)</td>
-              </tr>
-            </tbody>
-          </table>
-        </div>
-      </section>
-
-      <section id="entrevista">
-        <h2 className="text-2xl font-semibold text-heading mb-3">
-          💼 Preparación para Entrevistas: Preguntas y Respuestas Frecuentes
-        </h2>
-        <p className="text-body leading-relaxed mb-4">
-          Aquí tienes las preguntas reales que hacen los reclutadores para puestos Junior o de prácticas.
-          ¡Estúdialas bien!
-        </p>
-        <div className="space-y-6">
-          <div>
-            <h3 className="text-lg font-semibold text-heading mb-1">
-              Q1: ¿Cuál es la diferencia entre una Clase y un Objeto?
-            </h3>
-            <p className="text-body leading-relaxed">
-              <strong>Respuesta sugerida:</strong> "Una clase es la plantilla, plano o definición abstracta
-              (por ejemplo, el plano de una casa o la receta de un pastel). Un objeto es la instancia física
-              y real creada a partir de esa clase (la casa construida con ladrillos o el pastel que te puedes
-              comer). Podemos crear infinitos objetos a partir de una sola clase."
-            </p>
-          </div>
-          <div>
-            <h3 className="text-lg font-semibold text-heading mb-1">
-              Q2: ¿Qué es el constructor de una clase y para qué sirve?
-            </h3>
-            <p className="text-body leading-relaxed">
-              <strong>Respuesta sugerida:</strong> "El constructor es un método especial que se ejecuta
-              automáticamente cuando se crea (instancia) un nuevo objeto. Su función principal es inicializar
-              los atributos del objeto con los valores iniciales. En Python se define como __init__, y en
-              otros lenguajes suele llevar el mismo nombre de la clase."
-            </p>
-          </div>
-          <div>
-            <h3 className="text-lg font-semibold text-heading mb-1">
-              Q3: ¿Por qué es importante el Encapsulamiento en el desarrollo de software?
-            </h3>
-            <p className="text-body leading-relaxed">
-              <strong>Respuesta sugerida:</strong> "Es importante por seguridad y control. Evita que partes
-              externas del programa modifiquen los datos de un objeto de manera incorrecta o malintencionada
-              (por ejemplo, cambiar un saldo bancario a un valor negativo). También nos permite cambiar la
-              lógica interna de la clase en el futuro sin romper el código de otras personas que la utilicen."
-            </p>
-          </div>
-          <div>
-            <h3 className="text-lg font-semibold text-heading mb-1">
-              Q4: ¿Qué significa la palabra clave super() y cuándo se utiliza?
-            </h3>
-            <p className="text-body leading-relaxed">
-              <strong>Respuesta sugerida:</strong> "Se utiliza en la Herencia. Sirve para hacer referencia a
-              la clase padre (superclase) desde la clase hija. Comúnmente la usamos dentro del constructor de
-              la clase hija para ejecutar el constructor del padre y asegurarnos de que todos los atributos
-              heredados se inicialicen correctamente sin repetir código."
-            </p>
-          </div>
-          <div>
-            <h3 className="text-lg font-semibold text-heading mb-1">
-              Q5: ¿Qué es la "Sobreescritura de Métodos" (Method Overriding)?
-            </h3>
-            <p className="text-body leading-relaxed">
-              <strong>Respuesta sugerida:</strong> "Es una técnica muy ligada al polimorfismo. Ocurre cuando
-              una clase hija hereda un método de su clase padre, pero decide volver a escribirlo (redefinirlo)
-              para cambiar su comportamiento. De esta forma, el método adaptado de la clase hija tiene prioridad
-              sobre el método original del padre."
-            </p>
-          </div>
-        </div>
-      </section>
+        </section>
       </article>
 
       <TableOfContents sections={sections} />
