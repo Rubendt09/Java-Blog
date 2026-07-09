@@ -279,7 +279,7 @@ class CheckoutService {
 
         <section id="resumen">
           <h2 className="text-2xl font-semibold text-heading mb-3">Resumen Técnico para Entrevista</h2>
-          <div className="overflow-x-auto">
+          <div className="overflow-x-auto mb-6">
             <table className="w-full text-left border border-border rounded-lg overflow-hidden">
               <thead className="bg-surface">
                 <tr>
@@ -311,6 +311,48 @@ class CheckoutService {
                 </tr>
               </tbody>
             </table>
+          </div>
+
+          <div className="bg-surface border border-border rounded-lg p-5 shadow-sm">
+            <h3 className="text-xl font-semibold text-heading mb-3">Resumen de Principios SOLID</h3>
+            <div className="overflow-x-auto">
+              <table className="w-full text-left border border-border rounded-lg overflow-hidden">
+                <thead className="bg-bg">
+                  <tr>
+                    <th className="px-4 py-3 font-semibold text-heading">Principio</th>
+                    <th className="px-4 py-3 font-semibold text-heading">Idea central</th>
+                    <th className="px-4 py-3 font-semibold text-heading">Aplicación en Java</th>
+                  </tr>
+                </thead>
+                <tbody className="divide-y divide-border">
+                  <tr>
+                    <td className="px-4 py-3 text-body font-medium">S — Single Responsibility</td>
+                    <td className="px-4 py-3 text-body">Una clase debe tener una sola razón para cambiar.</td>
+                    <td className="px-4 py-3 text-body">Separar servicios, repositorios, validadores y mappers.</td>
+                  </tr>
+                  <tr>
+                    <td className="px-4 py-3 text-body font-medium">O — Open/Closed</td>
+                    <td className="px-4 py-3 text-body">El código debe estar abierto a extensión y cerrado a modificación.</td>
+                    <td className="px-4 py-3 text-body">Usar interfaces, herencia controlada, Strategy o Factory.</td>
+                  </tr>
+                  <tr>
+                    <td className="px-4 py-3 text-body font-medium">L — Liskov Substitution</td>
+                    <td className="px-4 py-3 text-body">Una subclase debe poder sustituir a su superclase sin romper el contrato.</td>
+                    <td className="px-4 py-3 text-body">No debilitar precondiciones ni lanzar excepciones inesperadas en overrides.</td>
+                  </tr>
+                  <tr>
+                    <td className="px-4 py-3 text-body font-medium">I — Interface Segregation</td>
+                    <td className="px-4 py-3 text-body">Evitar interfaces grandes que obliguen a implementar métodos innecesarios.</td>
+                    <td className="px-4 py-3 text-body">Crear interfaces pequeñas y específicas por caso de uso.</td>
+                  </tr>
+                  <tr>
+                    <td className="px-4 py-3 text-body font-medium">D — Dependency Inversion</td>
+                    <td className="px-4 py-3 text-body">Depender de abstracciones, no de implementaciones concretas.</td>
+                    <td className="px-4 py-3 text-body">Inyectar dependencias mediante constructores y programar contra interfaces.</td>
+                  </tr>
+                </tbody>
+              </table>
+            </div>
           </div>
         </section>
 
