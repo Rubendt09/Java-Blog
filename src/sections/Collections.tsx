@@ -18,21 +18,21 @@ function Collections() {
           Java Collections Framework (JCF)
         </h1>
         <p className="text-body leading-relaxed">
-          ¡Bienvenido/a a tu guía de estructuras de datos en Java! En el desarrollo de software, no solo
-          guardamos información en variables simples; a menudo necesitamos organizar, buscar y manipular
-          grandes grupos de datos. Para eso existe el Java Collections Framework.
+          El Java Collections Framework proporciona interfaces e implementaciones estándar para almacenar,
+          recorrer, buscar, ordenar y transformar grupos de objetos. Su uso correcto depende de requisitos técnicos
+          como orden, unicidad, acceso por índice, búsqueda por clave, coste algorítmico y seguridad en concurrencia.
         </p>
       </header>
 
       <section id="mapa">
         <h2 className="text-2xl font-semibold text-heading mb-3">🗺️ El Mapa General de Collections</h2>
         <p className="text-body leading-relaxed mb-4">
-          Imagina que las colecciones son como diferentes organizadores en tu casa: un cajón de calcetines
-          (donde el orden no importa), una lista de tareas del día (donde el orden es estricto) o un casillero
-          postal (donde abres una casilla usando una llave específica).
+          El JCF se basa en contratos definidos por interfaces. <code>List</code> modela secuencias indexadas,
+          <code>Set</code> modela colecciones sin duplicados y <code>Map</code> modela asociaciones clave-valor.
+          Cada implementación ofrece características distintas de orden, complejidad temporal y uso de memoria.
         </p>
         <p className="text-body leading-relaxed mb-4">
-          En Java, las tres interfaces principales que debes dominar son:
+          En entrevistas Java, las interfaces principales que debes dominar son:
         </p>
         <pre className="bg-surface border border-border rounded-lg p-4 overflow-x-auto text-sm text-body font-mono mb-4">
 {`                      ┌───────────────────────────┐
@@ -60,12 +60,12 @@ pero se considera parte del ecosistema de Collections de Java.`}
           1. List (Lista) y su implementación ArrayList 📋
         </h2>
         <p className="text-body italic mb-4">
-          "Un organizador ordenado donde todo tiene una posición y se permiten repetidos."
+          Secuencia ordenada, indexada y con duplicados permitidos.
         </p>
         <p className="text-body leading-relaxed mb-4">
-          <strong>La analogía:</strong> Una lista de compras del supermercado. Escribes los productos uno tras
-          otro. Si necesitas comprar dos paquetes de leche, los anotas dos veces sin problema. Cada elemento
-          tiene una posición (el primero, el segundo, el tercero).
+          <code>List</code> conserva el orden de inserción y permite acceder a elementos mediante índice. <code>ArrayList</code>
+          usa internamente un arreglo dinámico, por lo que es eficiente para lectura aleatoria y recorrido secuencial,
+          pero puede ser costoso para inserciones o eliminaciones en posiciones intermedias.
         </p>
         <h3 className="text-lg font-semibold text-heading mb-2">Características principales:</h3>
         <ul className="list-disc pl-6 space-y-1 text-body mb-4">
@@ -117,12 +117,12 @@ public class EjemploList {
           2. Set (Conjunto) y su implementación HashSet ⬡
         </h2>
         <p className="text-body italic mb-4">
-          "Un saco de elementos únicos donde no nos importa el orden."
+          Colección de elementos únicos sin acceso por índice.
         </p>
         <p className="text-body leading-relaxed mb-4">
-          <strong>La analogía:</strong> Un saco lleno de canicas de colores. Metes la mano y sacas una; no hay
-          un "primer elemento" ni un "último elemento" garantizado. Además, si intentas meter una canica idéntica
-          a una que ya está dentro, simplemente no se añade otra nueva.
+          <code>Set</code> se usa cuando la unicidad es parte del requisito. <code>HashSet</code> se apoya en hashing,
+          por lo que sus operaciones básicas suelen ser <code>O(1)</code> en promedio, siempre que <code>equals()</code>
+          y <code>hashCode()</code> estén correctamente implementados.
         </p>
         <h3 className="text-lg font-semibold text-heading mb-2">Características principales:</h3>
         <ul className="list-disc pl-6 space-y-1 text-body mb-4">
@@ -180,11 +180,12 @@ public class EjemploSet {
           3. Map (Mapa) y su implementación HashMap 🔑🏷️
         </h2>
         <p className="text-body italic mb-4">
-          "Un diccionario donde accedes a una definición (Valor) usando una palabra (Clave)."
+          Estructura de asociación clave-valor con claves únicas.
         </p>
         <p className="text-body leading-relaxed mb-4">
-          <strong>La analogía:</strong> Una agenda de contactos telefónicos. Buscas a "Mamá" (Clave) para
-          obtener su "Número de teléfono" (Valor). No buscas por el número, buscas por el nombre que es único.
+          <code>Map</code> permite recuperar valores mediante claves. <code>HashMap</code> usa hashing para localizar
+          buckets internos y ofrece operaciones <code>put</code>, <code>get</code> y <code>containsKey</code> en
+          <code>O(1)</code> promedio. No implementa <code>Collection</code> porque almacena pares, no elementos simples.
         </p>
         <h3 className="text-lg font-semibold text-heading mb-2">Características principales:</h3>
         <ul className="list-disc pl-6 space-y-1 text-body mb-4">
@@ -194,8 +195,8 @@ public class EjemploSet {
             ya existe, se sobrescribe el valor anterior.
           </li>
           <li>
-            <strong>Valores Duplicados:</strong> Los valores sí se pueden repetir (puedes tener dos amigos con el
-            mismo número de teléfono, pero no dos amigos con el mismo nombre exacto en tu agenda).
+            <strong>Valores Duplicados:</strong> Los valores sí se pueden repetir; la restricción de unicidad aplica
+            únicamente sobre las claves.
           </li>
           <li>
             <strong>Rendimiento:</strong> Encontrar un valor usando su clave es instantáneo: tiempo constante o
@@ -253,8 +254,7 @@ public class EjemploMap {
             <tbody className="divide-y divide-border">
               <tr>
                 <td className="px-4 py-3 text-body">
-                  Mantener el orden de llegada de los elementos o acceder a ellos mediante una posición numérica
-                  (como un ranking).
+                  Mantener orden de inserción, permitir duplicados o acceder mediante una posición numérica.
                 </td>
                 <td className="px-4 py-3 text-body font-medium">List (ArrayList)</td>
                 <td className="px-4 py-3 text-body">
@@ -263,8 +263,7 @@ public class EjemploMap {
               </tr>
               <tr>
                 <td className="px-4 py-3 text-body">
-                  Evitar duplicados a toda costa y verificar rápidamente si un elemento existe o no en tu sistema
-                  (ej. un registro de IDs únicos).
+                  Evitar duplicados y verificar pertenencia con búsquedas rápidas.
                 </td>
                 <td className="px-4 py-3 text-body font-medium">Set (HashSet)</td>
                 <td className="px-4 py-3 text-body">
@@ -273,8 +272,7 @@ public class EjemploMap {
               </tr>
               <tr>
                 <td className="px-4 py-3 text-body">
-                  Relacionar pares de datos donde un dato único sirve para buscar a otro de manera instantánea
-                  (ej. Cédula → Persona, ID de producto → Precio).
+                  Asociar una clave única con un valor y recuperar información mediante esa clave.
                 </td>
                 <td className="px-4 py-3 text-body font-medium">Map (HashMap)</td>
                 <td className="px-4 py-3 text-body">

@@ -17,9 +17,9 @@ function Functional() {
           Expresiones Lambda e Interfaces Funcionales en Java
         </h1>
         <p className="text-body leading-relaxed">
-          ¡Bienvenido/a a tu guía sobre Programación Funcional en Java! Con la llegada de Java 8, el lenguaje
-          incorporó herramientas que nos permiten escribir código más limpio, legible y compacto. En este
-          cuaderno exploraremos las Expresiones Lambda y las Interfaces Funcionales Predefinidas.
+          Este cuaderno aborda la programación funcional en Java desde una perspectiva técnica: expresiones lambda,
+          interfaces funcionales, contratos de <code>java.util.function</code>, referencias a métodos y su relación con
+          Streams. El objetivo es entender cómo Java permite pasar comportamiento como parámetro de forma tipada.
         </p>
       </header>
 
@@ -28,17 +28,17 @@ function Functional() {
           💡 ¿Qué es la Programación Funcional y las Expresiones Lambda?
         </h2>
         <p className="text-body leading-relaxed mb-4">
-          Hasta ahora, en Java todo giraba en torno a los objetos y clases. Si querías pasarle comportamiento
-          (una función) a un método, tenías que crear un objeto entero solo para envolver esa función.
+          Antes de Java 8, pasar comportamiento a un método normalmente requería clases anónimas o implementaciones
+          explícitas de interfaces. Las expresiones lambda reducen ese boilerplate representando implementaciones de
+          interfaces funcionales de forma compacta y tipada.
         </p>
         <p className="text-body leading-relaxed mb-4">
-          Con las Expresiones Lambda, Java nos permite tratar a las funciones como ciudadanos de primera clase.
-          Esto significa que ahora podemos:
+          En Java, una lambda siempre se asigna a un tipo funcional compatible. Esto permite:
         </p>
         <ul className="list-disc pl-6 space-y-2 text-body mb-4">
-          <li>Pasar funciones como argumentos a otros métodos.</li>
-          <li>Retornar funciones desde otros métodos.</li>
-          <li>Almacenar funciones en variables.</li>
+          <li>Pasar comportamiento como argumento a métodos.</li>
+          <li>Retornar implementaciones funcionales desde métodos.</li>
+          <li>Almacenar comportamiento en variables tipadas por interfaces funcionales.</li>
         </ul>
         <p className="text-body leading-relaxed">
           <strong>Sintaxis Básica de una Lambda:</strong>
@@ -51,8 +51,8 @@ function Functional() {
       <section id="funcional">
         <h2 className="text-2xl font-semibold text-heading mb-3">🧩 ¿Qué es una Interfaz Funcional?</h2>
         <p className="text-body leading-relaxed mb-4">
-          Una expresión lambda no puede existir flotando en el aire; necesita un "molde" o tipo de dato. Ese
-          molde es una <strong>Interfaz Funcional</strong>.
+          Una expresión lambda necesita un tipo destino. Ese tipo destino es una <strong>Interfaz Funcional</strong>:
+          una interfaz con exactamente un método abstracto que define la firma que la lambda debe implementar.
         </p>
         <ul className="list-disc pl-6 space-y-2 text-body mb-4">
           <li>
@@ -88,11 +88,11 @@ function Functional() {
           <div>
             <h3 className="text-xl font-semibold text-heading mb-2">1. Predicate (Predicado) 🕵️‍♂️</h3>
             <p className="text-body italic mb-2">
-              "¿Cumple o no cumple la condición? Recibe un objeto y devuelve un Sí o un No."
+              Representa una condición booleana sobre un valor de entrada.
             </p>
             <p className="text-body leading-relaxed mb-4">
-              <strong>La analogía:</strong> El guardia de seguridad (bouncer) en la puerta de una discoteca.
-              Evalúa a una persona (T) y decide si pasa o no mediante una respuesta booleana (Verdadero o Falso).
+              <code>Predicate&lt;T&gt;</code> recibe un valor de tipo <code>T</code> y retorna <code>boolean</code>. Se usa
+              para validaciones, filtros y reglas de decisión que no transforman el dato original.
             </p>
             <p className="text-body leading-relaxed mb-2">
               <strong>Método abstracto:</strong> <code>boolean test(T t)</code>
@@ -125,12 +125,11 @@ public class EjemploPredicate {
           <div>
             <h3 className="text-xl font-semibold text-heading mb-2">2. Function&lt;T, R&gt; (Función) ⚙️</h3>
             <p className="text-body italic mb-2">
-              "Una máquina de transformación. Entra un elemento de tipo T y sale otro de tipo R."
+              Representa una transformación desde un tipo de entrada hacia un tipo de salida.
             </p>
             <p className="text-body leading-relaxed mb-4">
-              <strong>La analogía:</strong> Un exprimidor de naranjas. Introduces una naranja (Entrada: Tipo T)
-              y obtienes jugo de naranja (Salida: Tipo R). Los tipos de entrada y salida pueden ser completamente
-              diferentes.
+              <code>Function&lt;T, R&gt;</code> recibe un valor de tipo <code>T</code> y retorna un valor de tipo <code>R</code>.
+              Es el contrato típico para mapeos, conversiones, proyecciones y adaptación de datos entre capas.
             </p>
             <p className="text-body leading-relaxed mb-2">
               <strong>Método abstracto:</strong> <code>R apply(T t)</code>
@@ -163,11 +162,12 @@ public class EjemploFunction {
           <div>
             <h3 className="text-xl font-semibold text-heading mb-2">3. Consumer (Consumidor) 🍽️</h3>
             <p className="text-body italic mb-2">
-              "Un agujero negro. Recibe un objeto de tipo T, hace algo con él y no devuelve absolutamente nada."
+              Representa una operación con efecto lateral que no retorna resultado.
             </p>
             <p className="text-body leading-relaxed mb-4">
-              <strong>La analogía:</strong> Un triturador de basura o una persona comiendo en un restaurante.
-              Recibe comida (Entrada), la consume y no produce una salida para el exterior (retorno void).
+              <code>Consumer&lt;T&gt;</code> recibe un valor de tipo <code>T</code> y ejecuta una acción con retorno
+              <code>void</code>. Se usa cuando el objetivo es producir un efecto externo como logging, escritura,
+              envío de mensajes o actualización de estado controlada.
             </p>
             <p className="text-body leading-relaxed mb-2">
               <strong>Método abstracto:</strong> <code>void accept(T t)</code>
@@ -204,12 +204,11 @@ public class EjemploConsumer {
           <div>
             <h3 className="text-xl font-semibold text-heading mb-2">4. Supplier (Proveedor) 🎁</h3>
             <p className="text-body italic mb-2">
-              "La caja de sorpresas o máquina expendedora. No le das nada, pero siempre te entrega un objeto de
-              tipo T."
+              Representa una operación que produce un valor sin recibir argumentos.
             </p>
             <p className="text-body leading-relaxed mb-4">
-              <strong>La analogía:</strong> Un pozo de los deseos o un mago sacando un conejo de un sombrero
-              vacío. No pones nada dentro, pero te da algo nuevo cada vez que lo activas.
+              <code>Supplier&lt;T&gt;</code> no recibe parámetros y retorna un valor de tipo <code>T</code>. Se usa para
+              creación diferida, generación de valores, factories simples y lazy evaluation.
             </p>
             <p className="text-body leading-relaxed mb-2">
               <strong>Método abstracto:</strong> <code>T get()</code>
@@ -256,7 +255,7 @@ public class EjemploSupplier {
                 <th className="px-4 py-3 font-semibold text-heading">¿Qué recibe? (Input)</th>
                 <th className="px-4 py-3 font-semibold text-heading">¿Qué devuelve? (Output)</th>
                 <th className="px-4 py-3 font-semibold text-heading">Método Clave</th>
-                <th className="px-4 py-3 font-semibold text-heading">Analogía de la vida real</th>
+                <th className="px-4 py-3 font-semibold text-heading">Uso técnico típico</th>
               </tr>
             </thead>
             <tbody className="divide-y divide-border">
@@ -265,28 +264,28 @@ public class EjemploSupplier {
                 <td className="px-4 py-3 text-body">Un objeto T</td>
                 <td className="px-4 py-3 text-body">Un booleano (boolean)</td>
                 <td className="px-4 py-3 text-body"><code>test(t)</code></td>
-                <td className="px-4 py-3 text-body">Un guardia de seguridad (¿Pasa o no?).</td>
+                <td className="px-4 py-3 text-body">Validación o filtrado booleano.</td>
               </tr>
               <tr>
                 <td className="px-4 py-3 text-body font-medium">Function&lt;T, R&gt;</td>
                 <td className="px-4 py-3 text-body">Un objeto T</td>
                 <td className="px-4 py-3 text-body">Un objeto R</td>
                 <td className="px-4 py-3 text-body"><code>apply(t)</code></td>
-                <td className="px-4 py-3 text-body">Un exprimidor (Entra naranja → Sale jugo).</td>
+                <td className="px-4 py-3 text-body">Transformación de datos entre tipos.</td>
               </tr>
               <tr>
                 <td className="px-4 py-3 text-body font-medium">Consumer&lt;T&gt;</td>
                 <td className="px-4 py-3 text-body">Un objeto T</td>
                 <td className="px-4 py-3 text-body">Nada (void)</td>
                 <td className="px-4 py-3 text-body"><code>accept(t)</code></td>
-                <td className="px-4 py-3 text-body">Un triturador de basura (Recibe y procesa).</td>
+                <td className="px-4 py-3 text-body">Ejecución de efectos laterales controlados.</td>
               </tr>
               <tr>
                 <td className="px-4 py-3 text-body font-medium">Supplier&lt;T&gt;</td>
                 <td className="px-4 py-3 text-body">Nada (Vacío)</td>
                 <td className="px-4 py-3 text-body">Un objeto T</td>
                 <td className="px-4 py-3 text-body"><code>get()</code></td>
-                <td className="px-4 py-3 text-body">Un mago (No recibe nada → Crea un conejo).</td>
+                <td className="px-4 py-3 text-body">Creación o provisión diferida de valores.</td>
               </tr>
             </tbody>
           </table>
