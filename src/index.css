@@ -1,0 +1,139 @@
+@import "tailwindcss";
+
+@theme {
+  /* Marca Java (colores reales del logo) */
+  --color-java-blue: #5382a1;
+  --color-java-blue-dark: #2a4a5f;
+  --color-java-orange: #f89820;
+  --color-java-red: #ea2d2e;
+
+  /* Espresso y crema */
+  --color-espresso: #1b130c;
+  --color-crema: #f2e7d3;
+
+  --color-body: #4a443b;
+  --color-heading: #251c12;
+  --color-bg: #f6f2ea;
+  --color-surface: #fffdf8;
+  --color-border: #e5ddcf;
+  --color-code-bg: #251c12;
+
+  --font-sans: "Bricolage Grotesque", system-ui, sans-serif;
+  --font-serif: "Source Serif 4", Georgia, serif;
+  --font-mono: "JetBrains Mono", ui-monospace, monospace;
+}
+
+body {
+  margin: 0;
+  font-family: var(--font-serif);
+  color: var(--color-body);
+  background: var(--color-bg);
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+#root {
+  width: 100%;
+  min-height: 100svh;
+  display: flex;
+  flex-direction: column;
+  box-sizing: border-box;
+}
+
+h1,
+h2,
+h3,
+h4 {
+  font-family: var(--font-sans);
+  color: var(--color-heading);
+}
+
+h1 {
+  letter-spacing: -0.03em;
+  line-height: 1.05;
+}
+
+h2 {
+  letter-spacing: -0.015em;
+}
+
+/* Código inline: chip cálido */
+code {
+  font-family: var(--font-mono);
+  font-size: 0.85em;
+  padding: 2px 6px;
+  border-radius: 4px;
+  color: #6b3f10;
+  background: #ede2cc;
+}
+
+/* Bloques de código: panel oscuro estilo IDE (Darcula) */
+article pre {
+  position: relative;
+  background: var(--color-code-bg);
+  color: #efe6d8;
+  border: 1px solid #3c2f20;
+  border-radius: 10px;
+  padding: 40px 20px 20px;
+  font-size: 13.5px;
+  line-height: 1.65;
+  box-shadow: 0 2px 12px rgba(37, 28, 18, 0.12);
+}
+
+article pre::before {
+  content: "// java";
+  position: absolute;
+  top: 12px;
+  left: 20px;
+  font-family: var(--font-mono);
+  font-size: 11px;
+  letter-spacing: 0.08em;
+  color: #f89820;
+  opacity: 0.75;
+}
+
+/* Los diagramas ASCII (marcados con bg-surface) llevan otra etiqueta */
+article pre.bg-surface::before {
+  content: "// diagrama";
+  color: #8fb4cc;
+}
+
+/* Tablas: papel sobre papel con cabecera display */
+article table {
+  background: var(--color-surface);
+  font-size: 14.5px;
+}
+
+article th {
+  font-family: var(--font-sans);
+  font-size: 12px;
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+  color: var(--color-heading);
+  background: #efe8da;
+}
+
+article section {
+  scroll-margin-top: 24px;
+}
+
+/* Enfoque visible en todo el sitio */
+:focus-visible {
+  outline: 2px solid var(--color-java-orange);
+  outline-offset: 2px;
+  border-radius: 4px;
+}
+
+/* Entrada suave del contenido, respetando reduced motion */
+@media (prefers-reduced-motion: no-preference) {
+  main > article {
+    animation: rise 0.45s cubic-bezier(0.2, 0.7, 0.3, 1) both;
+  }
+
+  @keyframes rise {
+    from {
+      opacity: 0;
+      transform: translateY(10px);
+    }
+  }
+}
